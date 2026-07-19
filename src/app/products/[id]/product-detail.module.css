@@ -1,0 +1,467 @@
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 120px var(--page-padding) 80px var(--page-padding);
+}
+
+.backLinkWrapper {
+  margin-bottom: 30px;
+}
+
+.backLink {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gray-light);
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: var(--green);
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+
+@media (max-width: 992px) {
+  .layoutGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* Left Media Column */
+.mediaSection {
+  width: 100%;
+}
+
+.imageCard {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  background-color: var(--black-card);
+  border: 1px solid var(--black-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: contain;
+  padding: 40px;
+}
+
+/* Right Info Column */
+.infoSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.categoryBadge {
+  background-color: rgba(200, 255, 0, 0.08);
+  color: var(--green);
+  border: 1px solid rgba(200, 255, 0, 0.2);
+  width: fit-content;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  margin-bottom: 15px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1;
+}
+
+.licenseLabel {
+  font-size: 0.85rem;
+  color: var(--gray-light);
+  background-color: var(--black-card);
+  border: 1px solid var(--black-border);
+  padding: 4px 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--gray-light);
+  margin-bottom: 30px;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--black-border);
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+/* License Section */
+.licenseSection {
+  margin-bottom: 35px;
+}
+
+.sectionHeading {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gray);
+  margin-bottom: 15px;
+}
+
+.licenseGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.licenseCard {
+  background-color: var(--black-card);
+  border: 1px solid var(--black-border);
+  color: var(--white);
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 
+    "title price"
+    "desc desc";
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.licenseCard:hover {
+  border-color: var(--white);
+}
+
+.activeLicense {
+  border-color: var(--green);
+  background-color: rgba(200, 255, 0, 0.03);
+}
+
+.licenseTitle {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.activeLicense .licenseTitle {
+  color: var(--green);
+}
+
+.licensePrice {
+  grid-area: price;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.activeLicense .licensePrice {
+  color: var(--green);
+}
+
+.licenseDesc {
+  grid-area: desc;
+  font-size: 0.8rem;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* Actions Section */
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+}
+
+.addToCartBtn {
+  flex: 1;
+  background-color: var(--white);
+  color: var(--black);
+  padding: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.addToCartBtn:hover {
+  background-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.instantBuyBtn {
+  flex: 1;
+  background: none;
+  border: 1px solid var(--black-border);
+  color: var(--white);
+  padding: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.instantBuyBtn:hover {
+  border-color: var(--white);
+  background-color: rgba(255, 255, 255, 0.03);
+  transform: translateY(-2px);
+}
+
+/* Metadata Specs */
+.specsSection {
+  background-color: var(--black-card);
+  border: 1px solid var(--black-border);
+  padding: 25px;
+}
+
+.specsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.specRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.specRow span {
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.specRow strong {
+  color: var(--gray-light);
+  font-weight: 600;
+}
+
+/* Reviews Section */
+.reviewsSection {
+  margin-top: 25px;
+  background-color: var(--black-card);
+  border: 1px solid var(--black-border);
+  padding: 25px;
+}
+
+.reviewsSummary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ratingStars {
+  display: flex;
+  gap: 3px;
+  color: var(--green);
+}
+
+.ratingText {
+  font-size: 0.85rem;
+  color: var(--gray-light);
+}
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.reviewItem {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 15px;
+}
+
+.reviewHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.reviewHeader strong {
+  font-family: var(--font-display);
+  color: var(--white);
+}
+
+.reviewHeader span {
+  color: var(--green);
+  font-weight: bold;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.reviewItem p {
+  font-size: 0.85rem;
+  color: var(--gray-light);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* Related Recommendations Section */
+.recommendations {
+  margin-top: 80px;
+  border-top: 1px solid var(--black-border);
+  padding-top: 60px;
+}
+
+.recommendationsTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  letter-spacing: -0.5px;
+}
+
+.recommendationsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+@media (max-width: 768px) {
+  .recommendationsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.recommendationCard {
+  background-color: var(--black-card);
+  border: 1px solid var(--black-border);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.recommendationCard:hover {
+  border-color: var(--green);
+  transform: translateY(-5px);
+}
+
+.recImageContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--black-lighter);
+  border-bottom: 1px solid var(--black-border);
+}
+
+.recImage {
+  object-fit: cover;
+  padding: 10px;
+}
+
+.recInfo {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recInfo h4 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.recPrice {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--green);
+}
+
+/* Not Found View */
+.notFoundContainer {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.notFoundCard {
+  background-color: var(--black-card);
+  border: 1px solid var(--black-border);
+  padding: 50px;
+  text-align: center;
+  max-width: 500px;
+}
+
+.notFoundCard h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: var(--red);
+}
+
+.notFoundCard p {
+  color: var(--gray-light);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.backBtn {
+  background-color: var(--white);
+  color: var(--black);
+  padding: 12px 24px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.backBtn:hover {
+  background-color: var(--green);
+}

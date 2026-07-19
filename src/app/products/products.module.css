@@ -1,0 +1,1060 @@
+/* ── Products Page Container ── */
+.container {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  background-image:
+    url('/sky.webp'),
+    url('/dark_metal_wall.webp');
+  background-position: center top, 0 100vh;
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100vh, 100% auto;
+  padding: 100px var(--page-padding) 80px var(--page-padding);
+  color: var(--white);
+  overflow-x: hidden;
+  transition: color 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background-image:
+    url('/Light_sky.webp'),
+    url('/light_metal_wall.webp');
+  background-position: center top, 0 100vh;
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100vh, 100% auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] .container {
+  color: #1a1a1a;
+}
+
+[data-theme="light"] .container::before {
+  opacity: 1;
+}
+
+/* ── Header Dashboard Styling ── */
+.header {
+  max-width: 1200px;
+  width: 100%;
+  height: auto;
+  min-height: 250px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 0px 0;
+}
+
+.bannerWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 00px;
+}
+
+/* ── Banner Tubelight ── */
+.bannerTubeLight {
+  position: absolute;
+  top: -30px;
+  width: 80%;
+  max-width: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transform: scale(1.5);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --diffuser-off-bg: linear-gradient(to bottom, #888 0%, #666 50%, #777 100%);
+  --diffuser-on-bg: linear-gradient(to bottom, #ffffff 0%, #f0f0ee 30%, #ffffff 60%, #eee 100%);
+  --diffuser-off-shadow: none;
+  --diffuser-on-shadow:
+    0 0 5px 1px rgba(255, 255, 255, 0.616),
+    0 0 15px 4px rgba(255, 255, 255, 0.447),
+    0 0 30px 8px rgba(255, 255, 255, 0);
+}
+
+.bannerWrapper .tubeLightOn .tubeDiffuser {
+  animation: flicker1 0.5s 1s both;
+}
+
+.bannerWrapper .tubeLightOff .tubeDiffuser {
+  animation: flickerOff1 0.4s both;
+}
+
+/* ── Banner Light Cone ── */
+.bannerLightCone {
+  position: absolute;
+  top: -100px;
+  /* Exactly below the navbar, counteracting the 100px container padding */
+  left: 0%;
+  width: 100%;
+  height: 400px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.4s ease, background 1s ease;
+}
+
+.bannerLightCone.lightConeOn {
+  opacity: 1;
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      transparent 100%);
+}
+
+.bannerLightCone.lightConeOff {
+  opacity: 0;
+}
+
+/* ── Pull Cable Switch ── */
+.pullCableWrapper {
+  position: fixed;
+  top: 0;
+  right: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.pullCableLine {
+  width: 3px;
+  height: 80px;
+  background-color: #222;
+  box-shadow: inset 1px 0 2px rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 1s ease;
+  transform-origin: top center;
+}
+
+.pullCableHandle {
+  width: 14px;
+  height: 24px;
+  background: linear-gradient(to right, #cc0000, #ff1a1a, #cc0000);
+  border-radius: 8px 8px 12px 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4), inset -2px -2px 5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pullCableWrapper:active .pullCableLine {
+  transform: scaleY(1.3);
+}
+
+.pullCableWrapper:active .pullCableHandle {
+  transform: translateY(24px);
+}
+
+[data-theme="light"] .pullCableLine {
+  background-color: #999;
+  box-shadow: inset 1px 0 2px rgba(0, 0, 0, 0.2);
+}
+
+.headerContent {
+  position: relative;
+  max-width: 1200px;
+  width: 100%;
+  color: var(--white);
+  padding: 0px 20px 20px;
+  text-align: center;
+  z-index: 10;
+
+}
+
+[data-theme="light"] .headerContent {
+  color: #111;
+}
+
+.labLabel {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  border: 2px solid var(--white);
+  display: inline-block;
+  padding: 6px 14px;
+}
+
+[data-theme="light"] .labLabel {
+  color: #111;
+  border-color: #111;
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 5px;
+  color: var(--white);
+}
+
+[data-theme="light"] .pageTitle {
+  color: #111;
+}
+
+.pageDesc {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.6rem;
+  color: var(--gray-light);
+  line-height: 1.5;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+[data-theme="light"] .pageDesc {
+  color: #333;
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  max-width: 900px;
+
+}
+
+.searchWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+}
+
+.searchWrapper :global(.doodleText),
+.filters :global(.doodleText) {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.searchWrapper:hover :global(.doodleText),
+.filters:hover :global(.doodleText) {
+  opacity: 1;
+}
+
+.searchInput {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  padding: 14px 20px 14px 45px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+[data-theme="light"] .searchInput {
+  background: rgb(255, 255, 255);
+  border: 2px solid black;
+}
+
+.searchInput:focus {
+  border-color: var(--white);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] .searchInput:focus {
+  border-color: #111;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  opacity: 0.5;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--gray-light);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+[data-theme="light"] .filterBtn {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #666;
+}
+
+.filterBtn:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+[data-theme="light"] .filterBtn:hover {
+  border-color: #333;
+  color: #111;
+}
+
+.activeFilter {
+  background-color: var(--white);
+  border-color: var(--white);
+  color: var(--black);
+}
+
+[data-theme="light"] .activeFilter {
+  background-color: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+.activeFilter:hover {
+  background-color: #eee;
+  border-color: #eee;
+  color: var(--black);
+}
+
+[data-theme="light"] .activeFilter:hover {
+  background-color: #333;
+  border-color: #333;
+  color: #fff;
+}
+
+/* ══════════════════════════════════════
+   SHELVES WRAPPER
+   ══════════════════════════════════════ */
+.shelvesWrapper {
+  max-width: var(--container-max);
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 75px;
+  padding-bottom: 100px;
+}
+
+/* ── Shelf Row ── */
+.shelfRow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════
+   5-COLUMN PRODUCT GRID
+   ══════════════════════════════════════ */
+.shelfGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  position: relative;
+  z-index: 10;
+  padding: 0 20px;
+  align-items: end;
+}
+
+@media (min-width: 768px) {
+  .shelfGrid {
+    gap: 30px;
+  }
+}
+
+.productSlot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.emptySlot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 0.72;
+}
+
+/* ══════════════════════════════════════
+   INDIVIDUAL TUBE LIGHT FIXTURE
+   ══════════════════════════════════════ */
+.tubeLight {
+  position: relative;
+  width: 85%;
+  max-width: 180px;
+  height: 14px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  z-index: 20;
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shared variables for ON/OFF states to keep keyframes clean */
+  --diffuser-off-bg: linear-gradient(to bottom, #888 0%, #666 50%, #777 100%);
+  --diffuser-on-bg: linear-gradient(to bottom, #ffffff 0%, #f0f0ee 30%, #ffffff 60%, #eee 100%);
+  --diffuser-off-shadow: none;
+  --diffuser-on-shadow:
+    0 0 5px 1px rgba(255, 255, 255, 0.616),
+    0 0 15px 4px rgba(255, 255, 255, 0.447),
+    0 0 30px 8px rgba(255, 255, 255, 0);
+}
+
+/* Metal bracket clips at each end */
+.tubeBracketLeft,
+.tubeBracketRight {
+  width: 8px;
+  height: 16px;
+  background: linear-gradient(135deg, #111 0%, #333 50%, #000 100%);
+  border: 1px solid #444;
+  flex-shrink: 0;
+  position: relative;
+
+}
+
+.tubeBracketLeft {
+  border-radius: 2px 0 0 2px;
+  border-right: none;
+}
+
+.tubeBracketRight {
+  border-radius: 0 2px 2px 0;
+  border-left: none;
+}
+
+/* Tube body (housing) */
+.tubeBody {
+  flex: 1;
+  height: 10px;
+  background: linear-gradient(to bottom, #4a4a4a 0%, #2a2a2a 40%, #3a3a3a 100%);
+  border-top: 1px solid #666;
+  border-bottom: 1px solid #222;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 0;
+
+}
+
+/* The diffuser (the actual glowing tube inside) */
+.tubeDiffuser {
+  width: 96%;
+  height: 6px;
+  border-radius: 3px;
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Tube OFF state (light mode) ── */
+.tubeLightOff .tubeDiffuser {
+  background: var(--diffuser-off-bg);
+  box-shadow: var(--diffuser-off-shadow);
+}
+
+/* ── Tube ON state (dark mode) ── */
+.tubeLightOn .tubeDiffuser {
+  background: var(--diffuser-on-bg);
+  box-shadow: var(--diffuser-on-shadow);
+}
+
+/* Green Tube Light on Hover (Works in both modes) */
+.productSlot:hover .tubeDiffuser {
+  animation: hoverFlicker 0.4s both !important;
+}
+
+@keyframes hoverFlicker {
+  0% {
+    background: var(--diffuser-off-bg);
+    box-shadow: var(--diffuser-off-shadow);
+  }
+
+  25% {
+    background: linear-gradient(to bottom, var(--green) 0%, #d4ff33 30%, var(--green) 60%, #aee600 100%);
+    box-shadow: 0 0 5px 1px rgba(193, 255, 0, 0.7), 0 0 15px 4px rgba(193, 255, 0, 0.5), 0 0 30px 8px rgba(193, 255, 0, 0.2);
+  }
+
+  50% {
+    background: var(--diffuser-off-bg);
+    box-shadow: var(--diffuser-off-shadow);
+  }
+
+  75% {
+    background: linear-gradient(to bottom, var(--green) 0%, #d4ff33 30%, var(--green) 60%, #aee600 100%);
+    box-shadow: 0 0 5px 1px rgba(193, 255, 0, 0.7), 0 0 15px 4px rgba(193, 255, 0, 0.5), 0 0 30px 8px rgba(193, 255, 0, 0.2);
+  }
+
+  100% {
+    background: linear-gradient(to bottom, var(--green) 0%, #d4ff33 30%, var(--green) 60%, #aee600 100%);
+    box-shadow: 0 0 5px 1px rgba(193, 255, 0, 0.7), 0 0 15px 4px rgba(193, 255, 0, 0.5), 0 0 30px 8px rgba(193, 255, 0, 0.2);
+  }
+}
+
+/* ── Random Flicker Animations (Delay 1s) ── */
+@keyframes flicker1 {
+
+  0%,
+  15%,
+  35%,
+  65% {
+    background: var(--diffuser-off-bg);
+    box-shadow: var(--diffuser-off-shadow);
+  }
+
+  10%,
+  25%,
+  50%,
+  100% {
+    background: var(--diffuser-on-bg);
+    box-shadow: var(--diffuser-on-shadow);
+  }
+}
+
+@keyframes flicker2 {
+
+  0%,
+  20%,
+  40%,
+  60%,
+  80% {
+    background: var(--diffuser-off-bg);
+    box-shadow: var(--diffuser-off-shadow);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  100% {
+    background: var(--diffuser-on-bg);
+    box-shadow: var(--diffuser-on-shadow);
+  }
+}
+
+@keyframes flicker3 {
+
+  0%,
+  40%,
+  70% {
+    background: var(--diffuser-off-bg);
+    box-shadow: var(--diffuser-off-shadow);
+  }
+
+  20%,
+  60%,
+  100% {
+    background: var(--diffuser-on-bg);
+    box-shadow: var(--diffuser-on-shadow);
+  }
+}
+
+@keyframes coneFlicker1 {
+
+  0%,
+  15%,
+  35%,
+  65% {
+    opacity: 0;
+  }
+
+  10%,
+  25%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes coneFlicker2 {
+
+  0%,
+  20%,
+  40%,
+  60%,
+  80% {
+    opacity: 0;
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes coneFlicker3 {
+
+  0%,
+  40%,
+  70% {
+    opacity: 0;
+  }
+
+  20%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes flickerOff1 {
+
+  0%,
+  15%,
+  50% {
+    background: var(--diffuser-on-bg);
+    box-shadow: var(--diffuser-on-shadow);
+  }
+
+  10%,
+  25%,
+  100% {
+    background: var(--diffuser-off-bg);
+    box-shadow: var(--diffuser-off-shadow);
+  }
+}
+
+@keyframes flickerOff2 {
+
+  0%,
+  20%,
+  40%,
+  70% {
+    background: var(--diffuser-on-bg);
+    box-shadow: var(--diffuser-on-shadow);
+  }
+
+  10%,
+  30%,
+  50%,
+  100% {
+    background: var(--diffuser-off-bg);
+    box-shadow: var(--diffuser-off-shadow);
+  }
+}
+
+@keyframes flickerOff3 {
+
+  0%,
+  40%,
+  60% {
+    background: var(--diffuser-on-bg);
+    box-shadow: var(--diffuser-on-shadow);
+  }
+
+  20%,
+  50%,
+  100% {
+    background: var(--diffuser-off-bg);
+    box-shadow: var(--diffuser-off-shadow);
+  }
+}
+
+@keyframes coneFlickerOff1 {
+
+  0%,
+  15%,
+  50% {
+    opacity: 1;
+  }
+
+  10%,
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes coneFlickerOff2 {
+
+  0%,
+  20%,
+  40%,
+  70% {
+    opacity: 1;
+  }
+
+  10%,
+  30%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes coneFlickerOff3 {
+
+  0%,
+  40%,
+  60% {
+    opacity: 1;
+  }
+
+  20%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Apply staggered flickers across the grid */
+.productSlot:nth-child(3n) .tubeLightOn .tubeDiffuser {
+  animation: flicker1 0.4s 1s both;
+}
+
+.productSlot:nth-child(3n+1) .tubeLightOn .tubeDiffuser {
+  animation: flicker2 0.65s 1.1s both;
+}
+
+.productSlot:nth-child(3n+2) .tubeLightOn .tubeDiffuser {
+  animation: flicker3 0.3s 1.05s both;
+}
+
+.productSlot:nth-child(3n) .lightConeOn {
+  animation: coneFlicker1 0.4s 1s both;
+}
+
+.productSlot:nth-child(3n+1) .lightConeOn {
+  animation: coneFlicker2 0.65s 1.1s both;
+}
+
+.productSlot:nth-child(3n+2) .lightConeOn {
+  animation: coneFlicker3 0.3s 1.05s both;
+}
+
+.productSlot:nth-child(3n) .tubeLightOff .tubeDiffuser {
+  animation: flickerOff1 0.4s both;
+}
+
+.productSlot:nth-child(3n+1) .tubeLightOff .tubeDiffuser {
+  animation: flickerOff2 0.65s 0.1s both;
+}
+
+.productSlot:nth-child(3n+2) .tubeLightOff .tubeDiffuser {
+  animation: flickerOff3 0.3s 0.05s both;
+}
+
+.productSlot:nth-child(3n) .lightConeOff {
+  animation: coneFlickerOff1 0.4s both;
+}
+
+.productSlot:nth-child(3n+1) .lightConeOff {
+  animation: coneFlickerOff2 0.65s 0.1s both;
+}
+
+.productSlot:nth-child(3n+2) .lightConeOff {
+  animation: coneFlickerOff3 0.3s 0.05s both;
+}
+
+/* Light cone — cast directly onto the product */
+.lightCone {
+  position: absolute;
+  top: 14px;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 40%,
+      rgba(255, 255, 255, 0.01) 70%,
+      transparent 100%);
+  pointer-events: none;
+  z-index: 25;
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0% 100%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease;
+}
+
+.lightConeOff {
+  opacity: 0;
+}
+
+.lightConeOn {
+  opacity: 1;
+}
+
+/* Green Light Cone on Hover (Flicker) */
+.productSlot:hover .lightCone {
+  animation: coneHoverFlicker 0.4s both !important;
+}
+
+@keyframes coneHoverFlicker {
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+    background: linear-gradient(to bottom, rgba(193, 255, 0, 0.15) 0%, rgba(193, 255, 0, 0.06) 40%, rgba(193, 255, 0, 0.02) 70%, transparent 100%);
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+    background: linear-gradient(to bottom, rgba(193, 255, 0, 0.15) 0%, rgba(193, 255, 0, 0.06) 40%, rgba(193, 255, 0, 0.02) 70%, transparent 100%);
+  }
+
+  100% {
+    opacity: 1;
+    background: linear-gradient(to bottom, rgba(193, 255, 0, 0.15) 0%, rgba(193, 255, 0, 0.06) 40%, rgba(193, 255, 0, 0.02) 70%, transparent 100%);
+  }
+}
+
+/* ── Cover Wrapper & Reflections ── */
+.coverWrapper {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 0.72;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 1s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: bottom center;
+}
+
+[data-theme="light"] .coverWrapper {
+  box-shadow: 20px 30px 40px rgba(0, 0, 0, 0.15);
+}
+
+.coverWrapper:hover {
+  /* Removed lift transform so products stay on the shelf */
+}
+
+.coverImageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--black-card);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+[data-theme="light"] .coverImageContainer {
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.coverImage {
+  object-fit: fill;
+  transition: filter 0.3s ease;
+}
+
+.coverWrapper:hover .coverImage {
+  filter: brightness(1.1) contrast(1.05);
+}
+
+/* Quick Add hover button inside the cover */
+.quickAddBtnContainer {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 15;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.coverWrapper:hover .quickAddBtnContainer {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.quickAddBtn {
+  background-color: var(--white);
+  color: var(--black);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .quickAddBtn {
+  color: #fff;
+  background-color: #111;
+}
+
+.quickAddBtn:hover {
+  background-color: var(--white);
+  transform: scale(1.1);
+}
+
+/* Product reflection on glass */
+.coverWrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  /* Adjust based on reflection length */
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: inherit;
+  /* This won't capture the actual image, so we'll use a styled gradient block to fake a reflection */
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+  transform: scaleY(-1);
+  transform-origin: top center;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ══════════════════════════════════════
+   HYPER-REALISTIC 2-LAYER SHELF
+   ══════════════════════════════════════ */
+.glassShelfPlate {
+  width: 100%;
+  position: relative;
+  z-index: 5;
+}
+
+/* ── Top Layer: Solid Panel ── */
+.shelfGlassLayer {
+  width: 100%;
+  height: 12px;
+  /* Solid metallic panel colors */
+  background: #e0e0e04b;
+  /* Light silver for dark mode */
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+  border-radius: 4px;
+
+  /* Bottom shadow to give 3D Feel */
+  box-shadow:
+    0 20px 30px rgba(0, 0, 0, 0.5),
+    0 5px 10px rgba(0, 0, 0, 0.3);
+
+  position: relative;
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle cyan/green tint often seen on thick glass edges */
+.shelfGlassLayer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(0, 255, 200, 0.05), transparent 20%, transparent 80%, rgba(0, 255, 200, 0.05));
+  pointer-events: none;
+}
+
+[data-theme="light"] .shelfGlassLayer {
+  background: #555555;
+  /* Dark silver for light mode */
+  box-shadow:
+    0 25px 40px rgba(0, 0, 0, 0.3),
+    0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Empty / No Results placeholder ── */
+.noResults {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background-color: var(--black-card);
+  border-radius: 20px;
+  border: 1px solid var(--black-border);
+  text-align: center;
+  margin-top: 40px;
+  color: var(--gray-light);
+  font-size: 1.1rem;
+}
+
+[data-theme="light"] .noResults {
+  background-color: #fff;
+  border-color: #ccc;
+  color: #555;
+}
+
+.noResults p {
+  color: var(--gray-light);
+  margin-bottom: 20px;
+}
+
+.clearBtn {
+  background-color: var(--white);
+  color: var(--black);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.clearBtn:hover {
+  background-color: var(--white);
+}
+
+/* ── Responsive ── */
+@media (max-width: 576px) {
+  .shelfGrid {
+    padding: 0 5px;
+    gap: 8px;
+  }
+
+  .tubeLight {
+    width: 90%;
+  }
+
+  .shelvesWrapper {
+    gap: 100px;
+  }
+}

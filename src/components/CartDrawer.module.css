@@ -1,0 +1,304 @@
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 450px;
+  height: 100vh;
+  background: rgba(18, 18, 18, 0.95);
+  border-left: 1px solid var(--black-border);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  padding: 30px;
+  color: var(--white);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--black-border);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.itemCount {
+  color: var(--green);
+  font-size: 1.2rem;
+  font-family: var(--font-body);
+}
+
+.closeBtn {
+  font-size: 1.5rem;
+  color: var(--gray-light);
+  transition: color 0.2s ease, transform 0.2s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  color: var(--green);
+  transform: rotate(90deg);
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  margin-right: -10px;
+  padding-right: 10px;
+}
+
+/* Custom scrollbar for cart drawer */
+.content::-webkit-scrollbar {
+  width: 4px;
+}
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.content::-webkit-scrollbar-thumb {
+  background: var(--green);
+  border-radius: 2px;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  filter: grayscale(0.5);
+  animation: float 3s ease-in-out infinite;
+}
+
+.emptyText {
+  color: var(--gray-light);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+.shopBtn {
+  background-color: var(--white);
+  color: var(--black);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.shopBtn:hover {
+  background-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background-color: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: 16px;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.item:hover {
+  border-color: var(--green);
+}
+
+.itemImageContainer {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  background: var(--black-lighter);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--black-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.itemImage {
+  object-fit: cover;
+}
+
+.itemInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itemCategory {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gray);
+}
+
+.itemTitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.itemPrice {
+  font-weight: 700;
+  color: var(--green);
+  font-size: 0.95rem;
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  background-color: var(--black-lighter);
+  border: 1px solid var(--black-border);
+  border-radius: 8px;
+  width: fit-content;
+  margin-top: 8px;
+}
+
+.qtyBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--gray-light);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.qtyBtn:hover {
+  color: var(--green);
+  background-color: rgba(200, 255, 0, 0.05);
+}
+
+.qtyCount {
+  padding: 0 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+}
+
+.removeBtn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 0.9rem;
+  color: var(--gray);
+  transition: color 0.2s ease;
+}
+
+.removeBtn:hover {
+  color: var(--red);
+}
+
+.footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--black-border);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.totalPrice {
+  color: var(--green);
+}
+
+.taxNotice {
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+
+.checkoutBtn {
+  background-color: var(--green);
+  color: var(--black);
+  padding: 16px;
+  border-radius: 30px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-align: center;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(200, 255, 0, 0.15);
+}
+
+.checkoutBtn:hover {
+  background-color: var(--green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(200, 255, 0, 0.25);
+}
+
+.continueBtn {
+  background: none;
+  border: 1px solid var(--black-border);
+  color: var(--gray-light);
+  padding: 12px;
+  border-radius: 30px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.continueBtn:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--white);
+}
+
+@media (max-width: 480px) {
+  .drawer {
+    max-width: 100%;
+    padding: 20px;
+  }
+}
