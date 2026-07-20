@@ -8,13 +8,15 @@
   max-height: 90vh;
   border: 1px solid var(--black-border);
   border-radius: 24px;
-  background-color: rgba(15, 15, 15, 0.95);
+  background-color: color-mix(in srgb, var(--black-card) 96%, transparent);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
   z-index: 1000;
   padding: 0;
   outline: none;
   overflow: hidden;
   color: var(--white);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 /* Style backdrop natively */
@@ -38,7 +40,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--black-lighter);
   color: var(--gray-light);
   display: flex;
   align-items: center;
@@ -135,7 +137,7 @@
 .availability {
   font-size: 0.85rem;
   color: var(--gray-light);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--black-lighter);
   padding: 4px 10px;
   border-radius: 6px;
 }
@@ -181,7 +183,7 @@
 
 .featureIcon {
   font-size: 1.2rem;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--black-lighter);
   width: 32px;
   height: 32px;
   border-radius: 8px;

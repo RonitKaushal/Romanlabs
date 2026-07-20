@@ -89,7 +89,7 @@ export default function ProductDetailModal() {
 
           {/* Right Column: Info */}
           <div className={styles.infoSection}>
-            <div className={styles.categoryBadge}>{selectedProduct.category}</div>
+            <div className={`${styles.categoryBadge} glassBadge`}>{selectedProduct.category}</div>
             
             <h2 id="modal-title" className={styles.title}>
               {selectedProduct.title}

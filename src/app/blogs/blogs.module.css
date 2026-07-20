@@ -1,0 +1,102 @@
+.blogCount {
+  width: 100%;
+  max-width: 680px;
+  margin: 4px auto 0;
+  padding: 14px 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.blogCover {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(14px, 1.7vw, 24px);
+  background: rgba(8, 11, 9, 0.72);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+}
+
+.blogArt,
+.blogVeil {
+  position: absolute;
+  inset: 0;
+}
+
+.blogArt {
+  background-position: center;
+  background-size: cover;
+  filter: blur(5px) saturate(78%) brightness(0.66);
+  transform: scale(1.04);
+  transition: filter 260ms ease, transform 260ms ease;
+}
+
+.blogVeil {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(255, 255, 255, 0.05) 24px),
+    linear-gradient(155deg, rgba(4, 7, 5, 0.18), rgba(4, 7, 5, 0.86));
+}
+
+.blogCover:hover .blogArt {
+  filter: blur(3px) saturate(105%) brightness(0.76);
+  transform: scale(1.09);
+}
+
+.category,
+.blogCover h2,
+.blogMeta {
+  position: relative;
+  z-index: 1;
+}
+
+.category {
+  color: var(--green);
+  font-size: clamp(0.48rem, 0.65vw, 0.65rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.blogCover h2 {
+  overflow-wrap: anywhere;
+  font-size: clamp(0.9rem, 1.45vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.blogMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--gray-light);
+  font-size: clamp(0.42rem, 0.55vw, 0.58rem);
+}
+
+[data-theme="light"] .blogCount,
+[data-theme="light"] .blogMeta {
+  border-color: rgba(21, 26, 20, 0.18);
+}
+
+[data-theme="light"] .blogCover {
+  background: rgba(239, 242, 235, 0.72);
+}
+
+[data-theme="light"] .blogArt {
+  filter: blur(5px) saturate(68%) brightness(1.05);
+}
+
+[data-theme="light"] .blogVeil {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(21, 26, 20, 0.05) 24px),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(239, 242, 235, 0.82));
+}

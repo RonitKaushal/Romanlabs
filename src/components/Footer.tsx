@@ -21,7 +21,7 @@ export default function Footer() {
           <h4 className={styles.columnTitle}>Lab Navigation</h4>
           <Link href="/">Home</Link>
           <Link href="/about">About</Link>
-          <Link href="/products">Products</Link>
+          <Link href="/blogs">Blogs</Link>
           <Link href="/reel">Reel</Link>
           <Link href="/contact">Contact Us</Link>
         </div>

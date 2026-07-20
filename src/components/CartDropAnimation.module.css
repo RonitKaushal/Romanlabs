@@ -1,0 +1,68 @@
+.stage {
+  position: fixed;
+  z-index: 4800;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rideArea {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 50vh;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 100%);
+  will-change: transform;
+}
+
+.flyingProduct {
+  position: fixed;
+  z-index: 3;
+  overflow: hidden;
+  border: 2px solid var(--green);
+  background: #080b09;
+}
+
+.flyingImage {
+  object-fit: cover;
+}
+
+.flyingProduct > span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 7px;
+  background: rgba(5, 8, 6, 0.82);
+  color: var(--green);
+  font-size: 0.52rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.spookyCart {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 8px;
+  width: 280px;
+  height: 258px;
+  transform-origin: bottom center;
+}
+
+.cartImage {
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 0 rgba(7, 16, 0, 0.44));
+}
+
+@media (max-width: 600px) {
+  .spookyCart {
+    right: -18px;
+    bottom: 2px;
+    width: 230px;
+    height: 212px;
+  }
+}

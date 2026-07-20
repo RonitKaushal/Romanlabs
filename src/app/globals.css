@@ -1,31 +1,46 @@
-@import "tailwindcss";
-
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+/*
+ * Keep Tailwind's scanner out of Next's generated output.  Those files can
+ * contain escaped binary data that looks like arbitrary-value utilities and
+ * produces invalid CSS during a rebuild.
+ */
+@import "tailwindcss" source(none);
 @import "../../node_modules/tw-animate-css/dist/tw-animate.css";
 @import "shadcn/tailwind.css";
+
+@source "../app";
+@source "../components";
+@source "../context";
+@source "../data";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  color-scheme: dark;
+
   /* ── Brand Palette ── */
   --green: #C8FF00;
   --green-dark: #a8d900;
-  --black: #0a0a0a;
-  --black-card: #141414;
-  --black-lighter: #1a1a1a;
-  --black-border: #222222;
-  --white: #ffffff;
-  --gray: #888888;
-  --gray-light: #aaaaaa;
-  --gray-dark: #333333;
+  --black: #090b09;
+  --black-card: #111411;
+  --black-lighter: #181c18;
+  --black-border: #2a3029;
+  --white: #f7f9f4;
+  --gray: #828b80;
+  --gray-light: #b5bdb1;
+  --gray-dark: #3a4239;
   --red: #ff3b3b;
   --yellow: #ffe14d;
+  --surface-glass: rgba(17, 20, 17, 0.76);
+  --surface-raised: #151915;
+  --text-accent: var(--green);
+  --shadow-soft: 0 16px 48px rgba(0, 0, 0, 0.24);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --radius-control: 12px;
+  --radius-card: 18px;
 
   /* ── Typography ── */
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'Geist', 'Space Grotesk', system-ui, sans-serif;
-  --font-handwritten: 'Caveat', cursive;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-ubuntu-mono), ui-monospace, monospace;
 
   /* ── Spacing ── */
   --page-padding: clamp(20px, 4vw, 60px);
@@ -80,25 +95,127 @@ html {
 body {
   background-color: var(--black);
   color: var(--white);
-  font-family: var(--font-body);
+  font-family: var(--font-ubuntu-mono), "Ubuntu Mono", ui-monospace, monospace;
+  font-size: 17px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.5;
+  line-height: 1.6;
   transition: background-color 1s cubic-bezier(0.4, 0, 0.2, 1), color 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Keep the laboratory surfaces from snapping when the lighting changes. */
+html[data-theme] :is(body, main, footer, .catalogPage, .lineLayout) {
+  transition-property: background-color, color, border-color, box-shadow, opacity;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  color: inherit;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif !important;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-ubuntu-mono), "Ubuntu Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+  }
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--gray);
+  opacity: 1;
+}
+
+/* Sharp Apple-style liquid glass for form controls and compact status chips. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(110deg, rgba(255, 255, 255, 0.13), transparent 42%, rgba(200, 255, 0, 0.045)),
+    rgba(8, 11, 9, 0.42) !important;
+  box-shadow: none !important;
+  color: var(--white) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+textarea:focus,
+select:focus {
+  border-color: var(--green) !important;
+  box-shadow: none !important;
+}
+
+.glassBadge,
+[class*="Badge"],
+[class*="badge"] {
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.16), transparent 58%, rgba(200, 255, 0, 0.08)),
+    rgba(8, 11, 9, 0.4) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(16px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(170%) !important;
+}
+
+[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-theme="light"] textarea,
+[data-theme="light"] select,
+[data-theme="light"] .glassBadge,
+[data-theme="light"] [class*="Badge"],
+[data-theme="light"] [class*="badge"] {
+  border-color: rgba(21, 26, 20, 0.2) !important;
+  background:
+    linear-gradient(110deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.18) 58%, rgba(85, 117, 0, 0.06)),
+    rgba(239, 242, 235, 0.48) !important;
+  color: #151a14 !important;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 img {
@@ -143,32 +260,10 @@ ul, ol {
   50% { opacity: 0; }
 }
 
-/* ── Global Brutalist Design Reset ── */
-* {
-  border-radius: 0 !important;
-}
-
-/* ── Doodle Text & Arrows ── */
-.doodleText {
-  font-family: var(--font-handwritten);
-  color: var(--yellow);
-  font-size: 1.4rem;
-  line-height: 1.1;
-  position: absolute;
-  pointer-events: none;
-  z-index: 100;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-}
-
-.doodleArrow {
-  color: var(--yellow);
-  opacity: 0.85;
-  vertical-align: middle;
-}
-
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
+  --font-heading: var(--font-space-grotesk);
+  --font-sans: var(--font-ubuntu-mono);
+  --font-mono: var(--font-ubuntu-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -257,19 +352,29 @@ ul, ol {
 
 /* ── Light Mode Overrides ── */
 [data-theme="light"] {
-  --black: #f5f3ee;
+  color-scheme: light;
+  --green: #557500;
+  --green-dark: #405a00;
+  --black: #f3f5ef;
   --black-card: #ffffff;
-  --black-lighter: #edeae3;
-  --black-border: #d4d0c8;
-  --white: #1a1a1a;
-  --gray: #777777;
-  --gray-light: #555555;
-  --gray-dark: #cccccc;
+  --black-lighter: #e9ede5;
+  --black-border: #d5dcd0;
+  --white: #151a14;
+  --gray: #6d7669;
+  --gray-light: #465044;
+  --gray-dark: #c4ccbf;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-raised: #ffffff;
+  --text-accent: #4e6b00;
+  --shadow-soft: 0 18px 50px rgba(34, 45, 29, 0.1);
+  --shadow-card: 0 10px 30px rgba(34, 45, 29, 0.08);
 }
 
 [data-theme="light"] body {
-  background-color: #f5f3ee;
-  color: #1a1a1a;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(120, 154, 48, 0.08), transparent 34rem),
+    var(--black);
+  color: var(--white);
 }
 
 [data-theme="light"] ::selection {
@@ -278,18 +383,156 @@ ul, ol {
 }
 
 [data-theme="light"] ::-webkit-scrollbar-track {
-  background: #f5f3ee;
+  background: var(--black);
 }
 
 [data-theme="light"] ::-webkit-scrollbar-thumb {
-  background: #aaa;
+  background: #839078;
 }
 
-[data-theme="light"] .doodleText {
-  color: #c49000;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+/* Shared archive-room theme used by the non-commerce editorial routes. */
+.catalogPage {
+  padding-top: 138px !important;
+  background-color: #0a0d0b !important;
+  background-image:
+    linear-gradient(rgba(5, 7, 6, 0.24), rgba(5, 7, 6, 0.88) 72rem),
+    url('/sky.webp'),
+    url('/dark_metal_wall.webp') !important;
+  background-position: center top, center top, center 72rem !important;
+  background-repeat: no-repeat, no-repeat, repeat !important;
+  background-size: 100% 100%, 100% min(100vh, 72rem), 100% auto !important;
+  color: #f7f9f4 !important;
 }
 
-[data-theme="light"] .doodleArrow {
-  color: #c49000;
+.catalogSurface {
+  border-color: rgba(247, 249, 244, 0.2) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.055), transparent 44%),
+    rgba(8, 11, 9, 0.86) !important;
+  color: #f7f9f4 !important;
+}
+
+.catalogAccentRule {
+  border-color: var(--green) !important;
+}
+
+/* Footer-derived page rhythm: centered fields divided by structural rules. */
+.lineLayout {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  border-inline: 1px solid rgba(247, 249, 244, 0.16);
+}
+
+.lineLayout > section,
+.lineLayout > article,
+.lineLayout > div {
+  border-bottom-color: rgba(247, 249, 244, 0.18) !important;
+}
+
+.lineLayout *,
+.lineLayout *::before,
+.lineLayout *::after {
+  box-shadow: none !important;
+}
+
+.lineLayout :is(button, input, textarea, select, a, div, section, article, aside) {
+  border-radius: 0 !important;
+}
+
+[data-theme="light"] .catalogPage {
+  background-color: #edf0e9 !important;
+  background-image: none !important;
+  color: #151a14 !important;
+}
+
+[data-theme="light"] .catalogSurface {
+  border-color: rgba(21, 26, 20, 0.16) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.8), transparent 52%),
+    rgba(239, 242, 235, 0.9) !important;
+  color: #151a14 !important;
+}
+
+[data-theme="light"] .lineLayout {
+  border-color: rgba(21, 26, 20, 0.16);
+}
+
+[data-theme="light"] .lineLayout :is(section, article, aside, header, nav, div, li) {
+  border-color: rgba(21, 26, 20, 0.2) !important;
+}
+
+[data-theme="light"] .reelPage > section:first-child {
+  color: #f7f9f4;
+}
+
+[data-theme="light"] .reelPage > section:nth-child(2) {
+  border-color: rgba(21, 26, 20, 0.25) !important;
+  background: rgba(239, 242, 235, 0.92) !important;
+  color: #151a14;
+}
+
+[data-theme="light"] .reelPage > section:nth-child(2) button {
+  border-color: rgba(21, 26, 20, 0.25) !important;
+}
+
+[data-theme="light"] .reelPage article {
+  color: #151a14;
+}
+
+[data-theme="light"] .reelPage article p {
+  color: #465044 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Checkout invoice print view must be global so the surrounding app chrome is hidden. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #invoice-print-area,
+  #invoice-print-area * {
+    visibility: visible;
+  }
+
+  #invoice-print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px !important;
+    border: none !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  #invoice-print-area table th {
+    border-bottom: 1px solid #ddd !important;
+    color: #555 !important;
+  }
+
+  #invoice-print-area table td {
+    border-bottom: 1px solid #ddd !important;
+    color: #333 !important;
+  }
+
+  #invoice-print-area * {
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
 }

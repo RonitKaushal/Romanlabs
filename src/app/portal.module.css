@@ -1,0 +1,339 @@
+.portalShell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  background-color: #0a0d0b;
+  background-image:
+    linear-gradient(rgba(200, 255, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 255, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(5, 7, 6, 0.24), rgba(5, 7, 6, 0.88) 72rem),
+    radial-gradient(circle at 84% 8%, rgba(200, 255, 0, 0.13), transparent 25rem),
+    radial-gradient(circle at 8% 88%, rgba(255, 255, 255, 0.055), transparent 27rem),
+    url("/sky.webp"),
+    url("/dark_metal_wall.webp");
+  background-position:
+    0 0,
+    0 0,
+    center top,
+    center,
+    center,
+    center top,
+    center 72rem;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-size: 44px 44px, 44px 44px, 100% 100%, auto, auto, 100% min(100vh, 72rem), 100% auto;
+}
+
+.portalShell::before {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(52vw, 760px);
+  height: 2px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0.82;
+}
+
+.portalShell :global([class*="rounded-"]) {
+  border-radius: 0 !important;
+}
+
+.portalShell :global(.catalogSurface) {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.09), transparent 42%, rgba(200, 255, 0, 0.035)),
+    rgba(12, 16, 12, 0.7) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.portalShell :global(button) {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.portalShell :global(button:hover:not(:disabled)) {
+  transform: translateY(-2px);
+}
+
+.portalShell :global(table) {
+  min-width: 640px;
+}
+
+.authShell {
+  display: grid;
+  min-height: 100vh;
+  padding: clamp(16px, 3vw, 44px);
+  place-items: center;
+}
+
+.authShell :global(main) {
+  width: 100%;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.authShell :global(main > div) {
+  min-height: min(760px, calc(100vh - clamp(32px, 6vw, 88px))) !important;
+  max-width: 1240px !important;
+}
+
+.dashboardMain {
+  min-width: 0;
+  padding: clamp(20px, 3.4vw, 52px) !important;
+}
+
+@media (max-width: 767px) {
+  .dashboardMain {
+    padding: 18px 16px 90px !important;
+  }
+
+  .portalShell :global(table) {
+    min-width: 590px;
+  }
+}
+
+.portalSidebar {
+  display: none;
+  width: 18rem;
+  min-height: 100vh;
+  padding: 1.5rem;
+  border-right: 1px solid rgba(247, 249, 244, 0.14);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 18%),
+    rgba(8, 11, 9, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.portalSidebarInner {
+  display: grid;
+  height: 100%;
+  min-height: calc(100vh - 3rem);
+  grid-template-rows: auto auto 1fr auto;
+  gap: 2.5rem;
+}
+
+.portalBrand {
+  display: block;
+  padding: 1rem;
+  border: 1px solid rgba(247, 249, 244, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.portalBrand h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--green);
+}
+
+.portalBrand p {
+  margin-top: 0.35rem;
+  color: var(--gray);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.portalBrand span {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--gray-light);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.portalStatus {
+  padding: 1rem;
+  border: 1px solid rgba(247, 249, 244, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gray-light);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.portalStatus strong {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.portalNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-self: start;
+}
+
+.portalNavButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--gray-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.portalNavButton:hover {
+  background: rgba(247, 249, 244, 0.05);
+  color: var(--white);
+}
+
+.portalNavButtonActive {
+  background: var(--green);
+  color: var(--black);
+}
+
+.portalNavButtonActive:hover {
+  background: var(--green);
+  color: var(--black);
+}
+
+.portalDisconnect {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease;
+}
+
+.portalDisconnect:hover {
+  background: rgba(255, 59, 59, 0.08);
+}
+
+.portalFootnote {
+  padding: 0 1rem;
+  color: var(--gray);
+  font-size: 0.62rem;
+  line-height: 1.5;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.portalMobileNav {
+  position: fixed;
+  inset-inline: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 20;
+  display: grid;
+  padding: 0.25rem;
+  border: 1px solid rgba(247, 249, 244, 0.24);
+  background: rgba(8, 11, 9, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.portalMobileButton {
+  display: grid;
+  min-height: 3.5rem;
+  place-items: center;
+  gap: 0.25rem;
+  color: var(--gray-light);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.portalMobileButtonActive {
+  background: var(--green);
+  color: var(--black);
+}
+
+.portalSectionLabel {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.45rem 0.75rem;
+  color: var(--gray-light);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.portalInnerCard {
+  padding: 1rem;
+  border: 1px solid rgba(247, 249, 244, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.portalBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: var(--black);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: transform 180ms ease;
+}
+
+.portalBtnPrimary:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.portalBtnPrimary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+[data-theme="light"] .portalShell {
+  background-color: #edf0e9;
+  background-image:
+    linear-gradient(rgba(85, 117, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(85, 117, 0, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 84% 8%, rgba(85, 117, 0, 0.08), transparent 25rem),
+    radial-gradient(circle at 8% 88%, rgba(255, 255, 255, 0.5), transparent 27rem);
+  background-size: 44px 44px, 44px 44px, auto, auto;
+}
+
+[data-theme="light"] .portalSidebar,
+[data-theme="light"] .portalMobileNav {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), transparent 24%),
+    rgba(239, 242, 235, 0.92);
+}
+
+[data-theme="light"] .portalBrand,
+[data-theme="light"] .portalStatus,
+[data-theme="light"] .portalInnerCard {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+@media (min-width: 768px) {
+  .portalSidebar {
+    display: block;
+  }
+
+  .portalMobileNav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portalShell :global(*) {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

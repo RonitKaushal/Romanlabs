@@ -127,7 +127,7 @@ export default function CheckoutPage() {
   // Return to shop
   const handleFinished = () => {
     clearCart();
-    router.push("/products");
+    router.push("/");
   };
 
   if (step === "checkout" && cart.length === 0) {
@@ -136,7 +136,7 @@ export default function CheckoutPage() {
         <div className={styles.emptyCard}>
           <h2>Your Cart is Empty</h2>
           <p>You cannot checkout with an empty laboratory cart.</p>
-          <button onClick={() => router.push("/products")} className={styles.backBtn}>
+          <button onClick={() => router.push("/")} className={styles.backBtn}>
             Return to shop
           </button>
         </div>
@@ -145,7 +145,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className={styles.container}>
+    <main className={`${styles.container} lineLayout`}>
       {/* ──────────────── CHECKOUT STEP ──────────────── */}
       {step === "checkout" && (
         <div className={styles.checkoutLayout}>
@@ -458,7 +458,7 @@ export default function CheckoutPage() {
             <div className={styles.invoiceTotalRow}>
               <div>
                 <h4>Thank you for your order!</h4>
-                <p>Your digital assets are unlocked and ready below.</p>
+                <p>Your cover order is confirmed. Digital files and physical dispatch details appear below where applicable.</p>
               </div>
               <div className={styles.totalCalculations}>
                 <div className={styles.calcRow}>

@@ -1,190 +1,62 @@
 "use client";
 
-import React, { useState } from "react";
+import { FormEvent, useState } from "react";
 import styles from "./contact.module.css";
-import { motion } from "framer-motion";
-import CartDrawer from "@/components/CartDrawer";
-import ProductDetailModal from "@/components/ProductDetailModal";
 
 export default function ContactPage() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("General Inquiry");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name || !email || !message) {
-      alert("Please fill in all required transmission logs.");
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.checkValidity()) {
+      setError("The request file is missing required information.");
+      setStatus("error");
+      form.reportValidity();
       return;
     }
-
+    setError("");
     setStatus("sending");
-    setTimeout(() => {
-      setStatus("success");
-    }, 1800);
-  };
-
-  const handleReset = () => {
-    setName("");
-    setEmail("");
-    setSubject("General Inquiry");
-    setMessage("");
-    setStatus("idle");
+    window.setTimeout(() => setStatus("success"), 900);
   };
 
   return (
-    <main className={styles.container}>
-      {/* Overlays */}
-      <CartDrawer />
-      <ProductDetailModal />
-
-      {/* Header */}
-      <header className={styles.header}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className={styles.headerContent}
-        >
-          <div className={styles.labLabel}>[ LABORATORY ACCESS PORTAL · CONNECT ]</div>
-          <h1 className={styles.pageTitle}>Contact Us</h1>
-          <p className={styles.pageDesc}>
-            Establish a secure channel with the Roman Labs development team. Submit inquiries, custom project requests, or report asset anomalies.
-          </p>
-        </motion.div>
-      </header>
-
-      {/* Main Grid */}
-      <section className={styles.gridSection}>
-        <div className={styles.contactGrid}>
-          {/* Form column */}
-          <div className={styles.formContainer}>
-            {status !== "success" ? (
-              <form onSubmit={handleSubmit} className={styles.contactForm}>
-                <h3 className={styles.formHeading}>Secure Message Transmission</h3>
-
-                <div className={styles.inputRow}>
-                  <label htmlFor="name">Name / Identifier *</label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    placeholder="E.g., Agent 041"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    disabled={status === "sending"}
-                  />
-                </div>
-
-                <div className={styles.inputRow}>
-                  <label htmlFor="email">Secure Email Address *</label>
-                  <input
-                    type="email"
-                    id="email"
-                    required
-                    placeholder="user@network.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={status === "sending"}
-                  />
-                </div>
-
-                <div className={styles.inputRow}>
-                  <label htmlFor="subject">Transmission Subject</label>
-                  <select
-                    id="subject"
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    disabled={status === "sending"}
-                    className={styles.selectInput}
-                  >
-                    <option value="General Inquiry">General Inquiry</option>
-                    <option value="Custom Graphic Design">Custom Graphic Design</option>
-                    <option value="3D File Troubleshooting">3D File Troubleshooting</option>
-                    <option value="Commercial Licensing">Commercial Licensing</option>
-                  </select>
-                </div>
-
-                <div className={styles.inputRow}>
-                  <label htmlFor="message">Message Payload *</label>
-                  <textarea
-                    id="message"
-                    required
-                    rows={6}
-                    placeholder="Input detailed log here..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    disabled={status === "sending"}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className={styles.submitBtn}
-                  disabled={status === "sending"}
-                >
-                  {status === "sending" ? "Transmitting..." : "Send Transmission ⚡"}
-                </button>
-              </form>
-            ) : (
-              <motion.div
-                initial={{ scale: 0.95, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                className={styles.successCard}
-              >
-                <div className={styles.successIcon}>⚡</div>
-                <h2>Transmission Dispatched</h2>
-                <p>
-                  Your message packet was encrypted and forwarded to the support terminal. 
-                  Our digital operators will review the logs within 24 laboratory cycles.
-                </p>
-                <div className={styles.receiptDetails}>
-                  <div>
-                    <span>SENDER IDENTIFIER</span>
-                    <strong>{name}</strong>
-                  </div>
-                  <div>
-                    <span>ROUTING QUEUE</span>
-                    <strong>{subject}</strong>
-                  </div>
-                </div>
-                <button onClick={handleReset} className={styles.resetBtn}>
-                  Send Another Transmission
-                </button>
-              </motion.div>
-            )}
-          </div>
-
-          {/* Details Sidebar column */}
-          <div className={styles.detailsSidebar}>
-            <div className={styles.sidebarBlock}>
-              <h3 className={styles.sidebarHeading}>Terminal Coordinates</h3>
-              <p>Roman Labs digital HQ operates on EST zone guidelines. All digital assets are managed and dispatched from local coordinates.</p>
-              <div className={styles.coordinateRow}>
-                <span>LAT / LONG</span>
-                <strong>40.7128° N, 74.0060° W</strong>
-              </div>
-            </div>
-
-            <div className={styles.sidebarBlock}>
-              <h3 className={styles.sidebarHeading}>Direct Mailboxes</h3>
-              <div className={styles.mailboxItem}>
-                <span>Support Queries</span>
-                <strong>support@romanlabs.dev</strong>
-              </div>
-              <div className={styles.mailboxItem}>
-                <span>Custom Commissions</span>
-                <strong>design@romanlabs.dev</strong>
-              </div>
-              <div className={styles.mailboxItem}>
-                <span>Wholesale & License</span>
-                <strong>licensing@romanlabs.dev</strong>
-              </div>
-            </div>
-          </div>
+    <main className={`catalogPage lineLayout ${styles.page}`}>
+      <section className={styles.hero}>
+        <div className={styles.metaBar}><span>01 / REQUEST TERMINAL</span><span>CHANNEL / OPEN</span><span>RESPONSE / 24—72H</span></div>
+        <div className={styles.heroGrid}>
+          <div><span className="glassBadge">[ NEW COLLABORATION FILE ]</span><h1>SEND THE<br />MESSY BRIEF.</h1></div>
+          <p>Strange references, impossible constraints, half-formed sketches, and “we don’t know what this is yet” are all valid inputs.</p>
         </div>
+      </section>
+
+      <section className={styles.workspace}>
+        <div className={styles.formPanel}>
+          <div className={styles.panelHeader}><div><span>02 / INTAKE VESSEL</span><h2>SUBMIT THE BRIEF</h2></div><strong>* REQUIRED</strong></div>
+          {status === "success" ? (
+            <div className={styles.success} role="status"><span>TRANSMISSION / SUCCESS / 200</span><strong>✓</strong><h2>REQUEST RECEIVED.</h2><p>Your project file is in the lab queue. Expect a reply within 24–72 hours.</p><button onClick={() => setStatus("idle")}>SEND ANOTHER ↗</button></div>
+          ) : (
+            <form noValidate onSubmit={submit}>
+              <div><label htmlFor="name">Name *</label><input id="name" name="name" required autoComplete="name" placeholder="YOUR NAME / ALIAS" disabled={status === "sending"} /></div>
+              <div><label htmlFor="email">Email *</label><input id="email" name="email" type="email" required autoComplete="email" placeholder="YOU@DOMAIN.COM" disabled={status === "sending"} /></div>
+              <div><label htmlFor="project">Project type *</label><select id="project" name="project" required defaultValue="" disabled={status === "sending"}><option value="" disabled>SELECT OUTPUT</option><option>Brand / graphic design</option><option>Digital product</option><option>3D / game artwork</option><option>Physical / handmade</option><option>Something hard to label</option></select></div>
+              <div><label htmlFor="budget">Budget range *</label><select id="budget" name="budget" required defaultValue="" disabled={status === "sending"}><option value="" disabled>SELECT RANGE</option><option>Under ₹25K</option><option>₹25K — ₹75K</option><option>₹75K — ₹2L</option><option>₹2L+</option></select></div>
+              <div className={styles.wide}><label htmlFor="message">The messy brief *</label><textarea id="message" name="message" required placeholder="WHAT ARE WE MAKING? WHO IS IT FOR? WHAT SHOULD IT FEEL LIKE?" disabled={status === "sending"} /></div>
+              <label className={`${styles.consent} ${styles.wide}`}><input type="checkbox" required />I consent to Roman Labs using this information to reply to this request. *</label>
+              {status === "error" && <p role="alert" className={`${styles.error} ${styles.wide}`}>ERROR / {error}</p>}
+              <button className={`${styles.submit} ${styles.wide}`} type="submit" disabled={status === "sending"}>{status === "sending" ? "TRANSMITTING..." : "SEND TO THE LAB"}<span>↗</span></button>
+            </form>
+          )}
+        </div>
+
+        <aside className={styles.signals}>
+          <div className={styles.signalHeader}><span>03 / DIRECT SIGNALS</span><h2>SKIP THE FORM.</h2></div>
+          {[["EMAIL","hello@romanlabs.dev","mailto:hello@romanlabs.dev"],["INSTAGRAM","FIND THE LAB","https://www.instagram.com/"],["ETSY","BROWSE MARKETPLACE","https://www.etsy.com/"]].map(([name,value,href]) => (
+            <a key={name} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}><span>{name}</span><strong>{value}<i>↗</i></strong></a>
+          ))}
+          <div className={styles.labHours}><span>LAB HOURS / ASYNCHRONOUS</span><p>Replies usually land within 24–72 hours.<br /><br />28.6139° N / 77.2090° E</p><strong>NO UNPAID SPEC WORK<br />NO NFT PITCHES<br />YES TO STRANGE OBJECTS</strong></div>
+        </aside>
       </section>
     </main>
   );

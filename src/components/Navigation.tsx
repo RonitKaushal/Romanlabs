@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./Navigation.module.css";
 import { useCart } from "@/context/CartContext";
@@ -12,66 +13,87 @@ export default function Navigation() {
   const { isDark, toggleTheme } = useTheme();
   const cartCount = getCartCount();
   const pathname = usePathname();
+  const [isDockCompact, setIsDockCompact] = useState(false);
+  const lastScrollY = useRef(0);
+  const navItems = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/blogs", label: "Blogs" },
+    { href: "/reel", label: "Reel" },
+    { href: "/contact", label: "Contact" },
+  ];
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const updateDockSize = () => {
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - lastScrollY.current;
+
+      if (currentScrollY <= 24) setIsDockCompact(false);
+      else if (delta > 6) setIsDockCompact(true);
+      else if (delta < -6) setIsDockCompact(false);
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", updateDockSize, { passive: true });
+    return () => window.removeEventListener("scroll", updateDockSize);
+  }, []);
 
   return (
-    <nav className={styles.nav}>
-      <Link href="/" className={styles.logo}>
-        <Image src="/Logo.png" alt="Roman Labs Logo" width={200} height={300} className={styles.logoImg} priority />
-      </Link>
+    <>
+      <header className={styles.brandHeader}>
+        <Link href="/" className={styles.logo} aria-label="Roman Labs home">
+          <Image
+            src={isDark ? "/Logo.png" : "/Logo_light.png"}
+            alt="Roman Labs"
+            width={1649}
+            height={353}
+            className={styles.logoImg}
+            priority
+          />
+        </Link>
+      </header>
 
-      <div className={styles.links}>
-        <Link href="/" className={pathname === "/" ? styles.activeLink : ""}>Home</Link>
-        <Link href="/about" className={pathname === "/about" ? styles.activeLink : ""}>About</Link>
-        <Link href="/products" className={pathname === "/products" ? styles.activeLink : ""}>Products</Link>
-        <Link href="/reel" className={pathname === "/reel" ? styles.activeLink : ""}>Reel</Link>
-        <Link href="/contact" className={pathname === "/contact" ? styles.activeLink : ""}>Contact Us</Link>
-      </div>
+      <nav className={`${styles.dock} ${isDockCompact ? styles.dockCompact : ""}`} aria-label="Primary navigation">
+        <Link
+          href="/"
+          className={styles.orbControl}
+          aria-label="Roman Labs home"
+        >
+          <Image src="/favicon.png" alt="" width={256} height={256} />
+        </Link>
 
-      <div className={styles.actions}>
-        {/* Theme Toggle */}
+        <div className={styles.links}>
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={pathname === item.href ? styles.activeLink : ""}
+              aria-current={pathname === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
         <button
-          className={`${styles.actionBtn} ${styles.themeToggle}`}
+          type="button"
+          className={styles.themeControl}
           onClick={toggleTheme}
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           title={isDark ? "Light mode" : "Dark mode"}
         >
-          <div className={`${styles.themeIconWrap} ${isDark ? styles.showSun : styles.showMoon}`}>
-            {/* Sun icon */}
-            <svg className={styles.sunIcon} xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            {/* Moon icon */}
-            <svg className={styles.moonIcon} xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </div>
+          {isDark ? "☼" : "☾"}
         </button>
-
-        <button className={styles.actionBtn} aria-label="Search">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button className={styles.actionBtn} aria-label="Account">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-        </button>
-        <button className={styles.actionBtn} onClick={toggleCart} aria-label="Cart">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-          {cartCount > 0 && <span className={styles.cartBadge}>{cartCount}</span>}
-        </button>
-      </div>
-
-      <div className={styles.menuToggle}>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </nav>
+        <div className={styles.utilityCapsule}>
+          <button type="button" className={styles.cartControl} onClick={toggleCart} aria-label={`Open cart with ${cartCount} items`}>
+            <span>Lab Cart</span>
+            <strong>{cartCount.toString().padStart(2, "0")}</strong>
+          </button>
+        </div>
+      </nav>
+    </>
   );
 }

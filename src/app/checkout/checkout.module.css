@@ -46,6 +46,8 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .sectionTitle {
@@ -80,6 +82,7 @@
   font-size: 0.95rem;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: var(--radius-control);
 }
 
 .inputRow input:focus {
@@ -104,6 +107,7 @@
   letter-spacing: 0.5px;
   transition: background-color 0.2s ease, transform 0.2s ease;
   width: 100%;
+  border-radius: var(--radius-control);
 }
 
 .submitBtn:hover {
@@ -117,6 +121,8 @@
   border: 1px solid var(--black-border);
   padding: 40px 30px;
   height: fit-content;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .summaryHeading {
@@ -217,6 +223,8 @@
   padding: 50px;
   text-align: center;
   max-width: 500px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .emptyCard h2 {
@@ -239,6 +247,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   text-transform: uppercase;
+  border-radius: var(--radius-control);
 }
 
 .backBtn:hover {
@@ -263,6 +272,7 @@
   position: relative;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-card);
 }
 
 .scannerLine {
@@ -658,6 +668,7 @@
   font-size: 0.95rem;
   text-transform: uppercase;
   transition: border-color 0.2s ease, background-color 0.2s ease;
+  border-radius: var(--radius-control);
 }
 
 .printBtn:hover {
@@ -675,41 +686,9 @@
   font-size: 0.95rem;
   text-transform: uppercase;
   transition: background-color 0.2s ease;
+  border-radius: var(--radius-control);
 }
 
 .finishBtn:hover {
   background-color: var(--green-dark);
-}
-
-/* CSS rules for printing the invoice specifically */
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #invoice-print-area, #invoice-print-area * {
-    visibility: visible;
-  }
-  #invoice-print-area {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background-color: #fff !important;
-    color: #000 !important;
-    padding: 20px !important;
-    border: none !important;
-  }
-  #invoice-print-area table th {
-    color: #555 !important;
-    border-bottom: 1px solid #ddd !important;
-  }
-  #invoice-print-area table td {
-    color: #333 !important;
-    border-bottom: 1px solid #ddd !important;
-  }
-  #invoice-print-area * {
-    color: #000 !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
 }

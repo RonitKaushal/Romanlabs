@@ -1,212 +1,143 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Bookmark, Heart, Home, MessageCircle, Pause, Play, Plus, Search, Share2, User, Volume2, VolumeX, X } from "lucide-react";
 import styles from "./reel.module.css";
-import { motion } from "framer-motion";
-import CartDrawer from "@/components/CartDrawer";
-import ProductDetailModal from "@/components/ProductDetailModal";
+
+const reels = [
+  { id: "001", handle: "@romanlabs", title: "ACID SMILE", category: "STICKER TEST", image: "/products/art22.png", caption: "Corrosive faces, fluorescent mistakes, and a sticker sheet that refused to behave.", tags: "#stickers #acidgraphics #romanlabs", likes: "18.4K", comments: "342", saves: "2.1K", sound: "LAB LOOP 001 — CHEMICAL HUM" },
+  { id: "002", handle: "@romanlabs.3d", title: "MINIATURE RIOT", category: "3D PROCESS", image: "/3d-miniatures.png", caption: "Bad sketch → strange little object → tiny physical troublemaker.", tags: "#3dprinting #characterdesign #prototype", likes: "24.8K", comments: "691", saves: "4.7K", sound: "RESIN PRINTER RHYTHM — ORIGINAL" },
+  { id: "003", handle: "@romanlabs.ui", title: "NIGHT HUD", category: "INTERFACE", image: "/stream-overlay.png", caption: "Interface fragments for fictional machines and competitive screens.", tags: "#ui #gameart #huddesign", likes: "12.7K", comments: "188", saves: "3.2K", sound: "CRT SIGNAL LOSS — LAB EDIT" },
+  { id: "004", handle: "@romanlabs.docs", title: "ANTI-BEIGE DECK", category: "DOCUMENT SYSTEM", image: "/branding-kit.png", caption: "Agency documents do not need to resemble corporate death.", tags: "#graphicdesign #documents #branding", likes: "31.2K", comments: "824", saves: "8.9K", sound: "PRINTER JAM / 128 BPM" },
+  { id: "005", handle: "@romanlabs", title: "ANIME SIGNAL", category: "WALLPAPER DROP", image: "/anime-wallpaper-pack.png", caption: "Saturated visual noise prepared for every screen in the building.", tags: "#animeart #wallpaper #digitaldrop", likes: "42.5K", comments: "1.2K", saves: "11K", sound: "NEON HALLWAY — ORIGINAL" },
+  { id: "006", handle: "@romanlabs.archive", title: "PASTE-UP DROP", category: "STUDIO DEBRIS", image: "/generated/roman-studio-archive.webp", caption: "Prints, sculptures, failed tests, and the useful debris left on the workbench.", tags: "#studio #process #physicalart", likes: "16.9K", comments: "277", saves: "2.8K", sound: "WORKBENCH FIELD RECORDING" },
+];
 
 export default function ReelPage() {
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [volume, setVolume] = useState(80);
-  const [isMuted, setIsMuted] = useState(false);
-  const [activeTrack, setActiveTrack] = useState("Exp-041: Chrome Torus (3D Fluid Simulation)");
+  const feedRef = useRef<HTMLElement>(null);
+  const [activeId, setActiveId] = useState(reels[0].id);
+  const [feed, setFeed] = useState<"following" | "for-you">("for-you");
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(true);
+  const [liked, setLiked] = useState<Set<string>>(new Set());
+  const [saved, setSaved] = useState<Set<string>>(new Set());
+  const [commentsFor, setCommentsFor] = useState<string | null>(null);
 
-  const tracks = [
-    "Exp-041: Chrome Torus (3D Fluid Simulation)",
-    "Exp-027: Brutalist UI Dashboard (Interactive Prototyping)",
-    "Exp-009: Obsidian Shelves (Environmental Rendering)",
-    "Exp-033: Sticker Wall (Framer Motion Physics Mock)",
-  ];
-
-  // Simulating time progression
   useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (isPlaying) {
-      interval = setInterval(() => {
-        setCurrentTime((prev) => {
-          if (prev >= 100) {
-            return 0; // Loop back
-          }
-          return prev + 0.5;
-        });
-      }, 100);
-    }
-    return () => clearInterval(interval);
-  }, [isPlaying]);
+    const root = feedRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible) setActiveId((visible.target as HTMLElement).dataset.reel ?? reels[0].id);
+      },
+      { root, threshold: 0.7 }
+    );
+    root.querySelectorAll("[data-reel]").forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
-  const togglePlay = () => setIsPlaying(!isPlaying);
-  const toggleMute = () => setIsMuted(!isMuted);
+  const toggleSet = (setter: React.Dispatch<React.SetStateAction<Set<string>>>, id: string) => {
+    setter((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
-  // Format progression to clock timer
-  const formatTime = (percentage: number) => {
-    const totalSeconds = 120; // 2 min reel
-    const currentSeconds = Math.floor((percentage / 100) * totalSeconds);
-    const mins = Math.floor(currentSeconds / 60);
-    const secs = currentSeconds % 60;
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
+  const share = async () => {
+    if (navigator.share) await navigator.share({ title: "Roman Labs Reel", url: window.location.href });
+    else await navigator.clipboard?.writeText(window.location.href);
   };
 
   return (
-    <main className={styles.container}>
-      {/* Overlays */}
-      <CartDrawer />
-      <ProductDetailModal />
-
-      {/* Header */}
-      <header className={styles.header}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className={styles.headerContent}
-        >
-          <div className={styles.labLabel}>[ LABORATORY RENDER ENGINE · REEL ]</div>
-          <h1 className={styles.pageTitle}>Lab Showreel</h1>
-          <p className={styles.pageDesc}>
-            A compiled visualization showcasing our 3D asset rendering tests, spatial design systems, and responsive user interface experiments.
-          </p>
-        </motion.div>
+    <main className={styles.page}>
+      <header className={styles.feedHeader}>
+        <button type="button" className={styles.search}><Search size={18} /><span>SEARCH SIGNALS</span></button>
+        <div className={styles.tabs}>
+          <button type="button" className={feed === "following" ? styles.activeTab : ""} onClick={() => setFeed("following")}>Following</button>
+          <button type="button" className={feed === "for-you" ? styles.activeTab : ""} onClick={() => setFeed("for-you")}>For You</button>
+        </div>
+        <span className={styles.liveStatus}><i /> LAB LIVE</span>
       </header>
 
-      {/* Interactive Showcase Player */}
-      <section className={styles.playerSection}>
-        <div className={styles.playerContainer}>
-          {/* Main Visual Screen */}
-          <div className={styles.videoScreen}>
-            {/* Visual Canvas Simulator */}
-            <div className={styles.canvasSimulator}>
-              {/* Rotating Wireframe Ring */}
-              <motion.div
-                className={styles.wireframeRing}
-                animate={
-                  isPlaying
-                    ? { rotate: 360, scale: [1, 1.05, 1] }
-                    : { rotate: 0 }
-                }
-                transition={{
-                  rotate: { repeat: Infinity, duration: 10, ease: "linear" },
-                  scale: { repeat: Infinity, duration: 4, ease: "easeInOut" },
-                }}
-              />
-              <motion.div
-                className={styles.wireframeCore}
-                animate={
-                  isPlaying
-                    ? { rotate: -360 }
-                    : { rotate: 0 }
-                }
-                transition={{
-                  repeat: Infinity,
-                  duration: 6,
-                  ease: "linear",
-                }}
-              />
-
-              {/* Status Tags */}
-              <div className={styles.statusTags}>
-                <span className={styles.redDot}>● LIVE</span>
-                <span>4K RENDER STREAM</span>
-                <span>60 FPS</span>
-              </div>
-
-              {/* Center Track Indicator */}
-              <div className={styles.trackIndicator}>
-                <span className={styles.trackLabel}>ACTIVE GRAPHIC CORE</span>
-                <strong className={styles.trackTitle}>{activeTrack}</strong>
-              </div>
-            </div>
-
-            {/* Custom Control Overlay */}
-            <div className={styles.controlBar}>
-              {/* Progress Slider */}
-              <div className={styles.sliderContainer}>
-                <div
-                  className={styles.progressBar}
-                  style={{ width: `${currentTime}%` }}
+      <section className={styles.feed} ref={feedRef} aria-label={`${feed === "for-you" ? "For You" : "Following"} reel feed`}>
+        {reels.map((reel, index) => {
+          const isActive = activeId === reel.id;
+          const isLiked = liked.has(reel.id);
+          const isSaved = saved.has(reel.id);
+          return (
+            <article className={styles.reel} data-reel={reel.id} key={reel.id}>
+              <div className={styles.ambient} style={{ backgroundImage: `url("${reel.image}")` }} />
+              <div className={styles.frame}>
+                <Image
+                  src={reel.image}
+                  alt={`${reel.title} reel`}
+                  fill
+                  priority={index === 0}
+                  sizes="(max-width: 700px) 100vw, 520px"
+                  className={`${styles.media} ${isActive && playing ? styles.mediaPlaying : ""}`}
                 />
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={currentTime}
-                  onChange={(e) => setCurrentTime(parseFloat(e.target.value))}
-                  className={styles.timeScrubber}
-                />
-              </div>
+                <div className={styles.scanlines} />
+                <button type="button" className={styles.playToggle} onClick={() => setPlaying((current) => !current)} aria-label={playing ? "Pause reel" : "Play reel"}>
+                  {playing ? <Pause size={22} /> : <Play size={25} fill="currentColor" />}
+                </button>
 
-              {/* Bottom Row Controls */}
-              <div className={styles.bottomControls}>
-                <div className={styles.leftGroup}>
-                  {/* Play Button */}
-                  <button onClick={togglePlay} className={styles.controlBtn} aria-label={isPlaying ? "Pause" : "Play"}>
-                    {isPlaying ? (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                    ) : (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                    )}
-                  </button>
-
-                  {/* Time Indicator */}
-                  <span className={styles.timeDisplay}>
-                    {formatTime(currentTime)} / 2:00
-                  </span>
+                <div className={styles.postMeta}>
+                  <div className={styles.creatorRow}>
+                    <strong>{reel.handle}</strong>
+                    <button type="button">FOLLOW</button>
+                  </div>
+                  <h1>{reel.title}</h1>
+                  <p>{reel.caption}</p>
+                  <span className={styles.tags}>{reel.tags}</span>
+                  <div className={styles.sound}><Volume2 size={14} /><span>{reel.sound}</span></div>
                 </div>
 
-                <div className={styles.rightGroup}>
-                  {/* Mute Button */}
-                  <button onClick={toggleMute} className={styles.controlBtn} aria-label={isMuted ? "Unmute" : "Mute"}>
-                    {isMuted || volume === 0 ? (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="1" y1="1" x2="23" y2="23"></line><path d="M9 9v6a3 3 0 0 0 3 3h1.586l4.707 4.707A1 1 0 0 0 20 22V4a1 1 0 0 0-1.707-.707L13.586 8H12a3 3 0 0 0-3 1z"></path></svg>
-                    ) : (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-                    )}
-                  </button>
-
-                  {/* Volume Slider */}
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value={isMuted ? 0 : volume}
-                    onChange={(e) => {
-                      setVolume(parseInt(e.target.value));
-                      if (isMuted) setIsMuted(false);
-                    }}
-                    className={styles.volumeScrubber}
-                  />
-
-                  {/* Fullscreen indicator */}
-                  <button className={styles.controlBtn} aria-label="Fullscreen">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
-                  </button>
-                </div>
+                <div className={styles.progress}><i className={isActive && playing ? styles.progressActive : ""} /></div>
               </div>
-            </div>
-          </div>
-        </div>
+
+              <aside className={styles.actions} aria-label={`Actions for ${reel.title}`}>
+                <button type="button" className={styles.avatar} aria-label={`View ${reel.handle}`}>
+                  <span>RL</span><i><Plus size={13} /></i>
+                </button>
+                <button type="button" className={isLiked ? styles.selectedAction : ""} onClick={() => toggleSet(setLiked, reel.id)} aria-pressed={isLiked}><Heart size={25} fill={isLiked ? "currentColor" : "none"} /><span>{reel.likes}</span></button>
+                <button type="button" onClick={() => setCommentsFor(reel.id)}><MessageCircle size={25} /><span>{reel.comments}</span></button>
+                <button type="button" className={isSaved ? styles.selectedAction : ""} onClick={() => toggleSet(setSaved, reel.id)} aria-pressed={isSaved}><Bookmark size={24} fill={isSaved ? "currentColor" : "none"} /><span>{reel.saves}</span></button>
+                <button type="button" onClick={share}><Share2 size={24} /><span>SHARE</span></button>
+                <button type="button" onClick={() => setMuted((current) => !current)} aria-label={muted ? "Unmute" : "Mute"}>{muted ? <VolumeX size={24} /> : <Volume2 size={24} />}<span>{muted ? "MUTED" : "LIVE"}</span></button>
+                <span className={styles.disc}><i>RL</i></span>
+              </aside>
+            </article>
+          );
+        })}
       </section>
 
-      {/* Track Selector Section */}
-      <section className={styles.playlistSection}>
-        <h3 className={styles.playlistTitle}>Select Segment Sequence</h3>
-        <div className={styles.playlistGrid}>
-          {tracks.map((track, idx) => (
-            <button
-              key={idx}
-              className={`${styles.playlistItem} ${activeTrack === track ? styles.activeTrackItem : ""}`}
-              onClick={() => {
-                setActiveTrack(track);
-                setCurrentTime(0);
-              }}
-            >
-              <span className={styles.trackIndex}>LOG-{idx.toString().padStart(2, "0")}</span>
-              <strong className={styles.trackName}>{track}</strong>
-            </button>
+      <nav className={styles.mobileDock} aria-label="Reel navigation">
+        <Link href="/"><Home size={21} /><span>HOME</span></Link>
+        <button type="button"><Search size={21} /><span>DISCOVER</span></button>
+        <Link href="/contact" className={styles.create}><Plus size={24} /></Link>
+        <Link href="/blogs"><MessageCircle size={21} /><span>NOTES</span></Link>
+        <Link href="/about"><User size={21} /><span>PROFILE</span></Link>
+      </nav>
+
+      <div className={`${styles.comments} ${commentsFor ? styles.commentsOpen : ""}`} role="dialog" aria-modal="true" aria-label="Comments">
+        <div className={styles.commentsHeader}><span>COMMENTS / {commentsFor ?? "---"}</span><button type="button" onClick={() => setCommentsFor(null)} aria-label="Close comments"><X size={20} /></button></div>
+        <div className={styles.commentList}>
+          {[
+            ["@visualcontaminant", "The tube-light reflection is doing dangerous things to my brain."],
+            ["@grid_error", "Need the process breakdown immediately."],
+            ["@object.department", "This belongs on a wall and also inside a strange machine."],
+          ].map(([name, text], commentIndex) => (
+            <article key={name}><span>{String(commentIndex + 1).padStart(2, "0")}</span><div><strong>{name}</strong><p>{text}</p><small>REPLY · {8 + commentIndex * 13} LIKES</small></div></article>
           ))}
         </div>
-      </section>
+        <form onSubmit={(event) => event.preventDefault()}><input aria-label="Add comment" placeholder="ADD TO THE REACTION..." /><button type="submit">POST</button></form>
+      </div>
+      {commentsFor && <button type="button" className={styles.commentBackdrop} onClick={() => setCommentsFor(null)} aria-label="Close comments" />}
     </main>
   );
 }

@@ -1,135 +1,69 @@
-"use client";
-
-import React from "react";
-import styles from "./about.module.css";
-import { motion } from "framer-motion";
-import CartDrawer from "@/components/CartDrawer";
-import ProductDetailModal from "@/components/ProductDetailModal";
+import Image from "next/image";
 import Link from "next/link";
+import styles from "./about.module.css";
+
+const capabilities = ["ART DIRECTION", "DIGITAL PRODUCTS", "3D + GAME ART", "IDENTITY SYSTEMS", "DOCUMENT DESIGN", "PHYSICAL MAKING"];
+const readings = [["041+", "DIGITAL ARTIFACTS"], ["06", "ACTIVE DISCIPLINES"], ["24/7", "IDEAS OVERHEATING"], ["00", "ROUNDED CORNERS"]];
 
 export default function AboutPage() {
-  const pillars = [
-    {
-      code: "[ PILLAR-01 ]",
-      title: "Visual Dominance",
-      desc: "We reject the clean, sterile corporate template. Roman Labs is built on high-fidelity visual impact: bold typography, deep contrast, and neon accents.",
-    },
-    {
-      code: "[ PILLAR-02 ]",
-      title: "Tactile Digital Assets",
-      desc: "Every wallpaper, sticker pack, and 3D template is treated like a physical artifact. Designed pixel-by-pixel to provide immediate premium tactile feedback.",
-    },
-    {
-      code: "[ PILLAR-03 ]",
-      title: "Brutalist Structuring",
-      desc: "Zero rounded corners. Sharp structural box dividers. Honest layouts. We design websites that feel like architectural blueprints.",
-    },
-  ];
-
   return (
-    <main className={styles.container}>
-      {/* Overlays */}
-      <CartDrawer />
-      <ProductDetailModal />
-
-      {/* Hero Section */}
-      <header className={styles.header}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className={styles.headerContent}
-        >
-          <div className={styles.labLabel}>[ LABORATORY LOGBOOK · ORIGINS ]</div>
-          <h1 className={styles.pageTitle}>The Brand Story</h1>
-          <p className={styles.pageDesc}>
-            Roman Labs is a creative digital asset catalog and design laboratory directed by Ronit Kaushal. 
-            We construct premium graphical, interactive, and spatial components for designers, studios, and developers.
-          </p>
-        </motion.div>
-      </header>
-
-      {/* Brand Grid Section */}
-      <section className={styles.gridSection}>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.8 }}
-          className={styles.brandGrid}
-        >
-          {/* Main Story Box */}
-          <div className={`${styles.card} ${styles.largeCard}`}>
-            <h3 className={styles.cardTitle}>Our Mission</h3>
-            <p>
-              Born out of a desire to break away from generic, copy-paste layouts, Roman Labs functions as a
-              computational playground. We don&apos;t just sell products; we document design experiments.
-            </p>
-            <p>
-              Whether it&apos;s a handcrafted sticker design, an obsidian shelf model, or a high-res wallpaper pack, 
-              each asset is tested rigorously to match our visual and technical standard before being cataloged.
-            </p>
-            <div className={styles.cardFooter}>
-              <span>SECURE LABORATORY SYSTEM v1.2</span>
-            </div>
+    <main className={`catalogPage lineLayout ${styles.page}`}>
+      <section className={styles.hero}>
+        <div className={styles.metaBar}><span>01 / LAB IDENTITY</span><span>ABOUT_FILE.RL</span><span>STATUS / ACTIVE</span></div>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <span className="glassBadge">[ INDEPENDENT CREATIVE LABORATORY ]</span>
+            <h1>A LAB FOR<br /><em>USEFUL</em> CHAOS.</h1>
           </div>
-
-          {/* Quick Specs Box */}
-          <div className={`${styles.card} ${styles.specsCard}`}>
-            <h3 className={styles.cardTitle}>Lab Specifications</h3>
-            <div className={styles.specsList}>
-              <div className={styles.specItem}>
-                <span>Principal Director</span>
-                <strong>Ronit Kaushal</strong>
-              </div>
-              <div className={styles.specItem}>
-                <span>Established Date</span>
-                <strong>2026.07.18</strong>
-              </div>
-              <div className={styles.specItem}>
-                <span>Active Artifacts</span>
-                <strong>41 Premium Releases</strong>
-              </div>
-              <div className={styles.specItem}>
-                <span>Primary Blueprint</span>
-                <strong>Next.js & Turbopack</strong>
-              </div>
-            </div>
+          <div className={styles.heroNote}>
+            <span>OPERATING STATEMENT</span>
+            <p>Roman Labs makes useful things less boring: digital tools, art, documents, objects, and strange little systems people actually want to keep.</p>
           </div>
-        </motion.div>
+        </div>
       </section>
 
-      {/* Three Pillars Section */}
-      <section className={styles.pillarsSection}>
-        <h2 className={styles.sectionTitle}>Design Principles</h2>
-        <div className={styles.pillarsGrid}>
-          {pillars.map((p, idx) => (
-            <motion.div
-              key={idx}
-              className={styles.pillarCard}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.5 }}
-            >
-              <div className={styles.pillarCode}>{p.code}</div>
-              <h3 className={styles.pillarTitle}>{p.title}</h3>
-              <p className={styles.pillarDesc}>{p.desc}</p>
-            </motion.div>
+      <section className={styles.origin}>
+        <div className={styles.specimen}>
+          <Image src="/generated/roman-labs-cover-lab.jpg" alt="Roman Labs cover-art laboratory workbench" fill sizes="(max-width: 900px) 100vw, 52vw" className={styles.specimenImage} />
+          <span>SPECIMEN / COVER LAB / 014</span>
+        </div>
+        <div className={styles.originCopy}>
+          <span>02 / ORIGIN LOG</span>
+          <h2>STARTED AS AN EXPERIMENT. STAYED WEIRD.</h2>
+          <p>Roman Labs grew from visual experiments—stickers, interfaces, 3D forms, documents, and posters made because the obvious version felt dead.</p>
+          <p>Now it is equal parts marketplace and creative practice: some work is downloadable, some is handmade, and some begins with a brief nobody knows how to label.</p>
+        </div>
+      </section>
+
+      <section className={styles.capabilities}>
+        <div className={styles.sectionHeader}><span>03 / OUTPUT CHANNELS</span><h2>WHAT WE MAKE</h2></div>
+        <div className={styles.capabilityGrid}>
+          {capabilities.map((item, index) => (
+            <div key={item}><span>CAP_{String(index + 1).padStart(2, "0")}</span><h3>{item}</h3><i>↳</i></div>
           ))}
         </div>
       </section>
 
-      {/* Action CTA */}
-      <section className={styles.ctaSection}>
-        <div className={styles.ctaCard}>
-          <h2>Ready to explore our releases?</h2>
-          <p>
-            Browse our e-commerce digital inventory. Every purchase supports future creative design exploration.
-          </p>
-          <Link href="/products" className={styles.ctaBtn}>
-            Enter Archive
-          </Link>
+      <section className={styles.principles}>
+        <div className={styles.principleCopy}>
+          <span>04 / OPERATING PRINCIPLES</span>
+          <h2>FUNCTION FIRST.<br />CHARACTER ALWAYS.</h2>
+          <ol>
+            {["Make it useful.", "Make it unmistakable.", "Leave evidence of the hand.", "Never polish the life out of it."].map((rule, index) => (
+              <li key={rule}><span>0{index + 1}</span>{rule}</li>
+            ))}
+          </ol>
         </div>
+        <div className={styles.readings}>
+          {readings.map(([value, label], index) => (
+            <div key={label}><span>LAB READING / {index + 1}</span><strong>{value}</strong><small>{label}</small></div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.cta}>
+        <div><span>05 / COLLABORATION PORT</span><h2>BRING THE ODD BRIEF.</h2><p>If it sits between product, art, identity, and “we’re not sure what to call it,” it probably belongs here.</p></div>
+        <Link href="/contact">OPEN A PROJECT FILE ↗</Link>
       </section>
     </main>
   );

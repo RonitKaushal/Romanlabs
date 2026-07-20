@@ -30,6 +30,15 @@ export default function CartDrawer() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isCartOpen, closeCart]);
 
+  React.useEffect(() => {
+    if (!isCartOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isCartOpen]);
+
   return (
     <AnimatePresence>
       {isCartOpen && (
@@ -44,17 +53,23 @@ export default function CartDrawer() {
           />
 
           {/* Drawer */}
-          <motion.div
+          <motion.aside
             className={styles.drawer}
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cart-drawer-title"
           >
             <div className={styles.header}>
-              <h2 className={styles.title}>
-                Cart <span className={styles.itemCount}>({cart.reduce((sum, item) => sum + item.quantity, 0)})</span>
-              </h2>
+              <div className={styles.titleBlock}>
+                <span className={styles.eyebrow}>ORDER VESSEL / ACTIVE</span>
+                <h2 className={styles.title} id="cart-drawer-title">
+                  Cart <span className={styles.itemCount}>{cart.reduce((sum, item) => sum + item.quantity, 0).toString().padStart(2, "0")}</span>
+                </h2>
+              </div>
               <button className={styles.closeBtn} onClick={closeCart} aria-label="Close cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
               </button>
@@ -73,7 +88,7 @@ export default function CartDrawer() {
                 </div>
               ) : (
                 <div className={styles.itemList}>
-                  {cart.map((item) => (
+                  {cart.map((item, index) => (
                     <motion.div
                       key={item.product.id}
                       className={styles.item}
@@ -82,12 +97,13 @@ export default function CartDrawer() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, x: 100 }}
                     >
+                      <span className={styles.itemIndex}>{(index + 1).toString().padStart(2, "0")}</span>
                       <div className={styles.itemImageContainer}>
                         <Image
                           src={item.product.image}
                           alt={item.product.title}
-                          width={70}
-                          height={70}
+                          width={120}
+                          height={150}
                           className={styles.itemImage}
                         />
                       </div>
@@ -129,20 +145,24 @@ export default function CartDrawer() {
 
             {cart.length > 0 && (
               <div className={styles.footer}>
+                <div className={styles.footerMeta}>
+                  <span>ORDER ANALYSIS</span>
+                  <span>DIGITAL DELIVERY / READY</span>
+                </div>
                 <div className={styles.summaryRow}>
                   <span>Subtotal</span>
                   <span className={styles.totalPrice}>${total.toFixed(2)}</span>
                 </div>
                 <p className={styles.taxNotice}>Taxes and digital delivery calculated at checkout.</p>
                 <Link href="/checkout" className={styles.checkoutBtn} onClick={closeCart}>
-                  Checkout Securely
+                  Proceed to Checkout <span>↗</span>
                 </Link>
                 <button className={styles.continueBtn} onClick={closeCart}>
                   Or Continue Exploring
                 </button>
               </div>
             )}
-          </motion.div>
+          </motion.aside>
         </>
       )}
     </AnimatePresence>

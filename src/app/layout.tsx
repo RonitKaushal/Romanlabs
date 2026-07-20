@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Space_Grotesk, Caveat } from "next/font/google";
+import { Space_Grotesk, Ubuntu_Mono } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import RouteChrome from "@/components/RouteChrome";
 import { CartProvider } from "@/context/CartContext";
 import { ThemeProvider } from "@/context/ThemeContext";
-import FloatingStickers from "@/components/FloatingStickers";
 import LenisProvider from "@/components/LenisProvider";
 
-const geist = Geist({
-  variable: "--font-geist-sans",
+const ubuntuMono = Ubuntu_Mono({
+  variable: "--font-ubuntu-mono",
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
@@ -19,16 +18,13 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-});
-
-
 export const metadata: Metadata = {
-  title: "Roman Labs | Digital Products by Ronit Kaushal",
+  title: {
+    default: "Roman Labs | Made Digital. Made Physical. Made Weird.",
+    template: "%s | Roman Labs",
+  },
   description:
-    "A creative laboratory where digital experiments become products. Built for creators, designers, and the curious.",
+    "Fan-made PS5 and PS4 replacement cover artwork available as print-ready digital files or professionally printed display cases.",
 };
 
 export default function RootLayout({
@@ -38,15 +34,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="dark">
-      <body className={`${geist.variable} ${spaceGrotesk.variable} ${caveat.variable}`}>
+      <body className={`${ubuntuMono.variable} ${spaceGrotesk.variable}`}>
         <ThemeProvider>
           <CartProvider>
             <LenisProvider>
-              <FloatingStickers />
               <ClientLayout>
-                <Navigation />
-                {children}
-                <Footer />
+                <RouteChrome>{children}</RouteChrome>
               </ClientLayout>
             </LenisProvider>
           </CartProvider>

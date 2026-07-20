@@ -62,7 +62,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
 
     saveCart(newCart);
-    setIsCartOpen(true); // Auto-open cart drawer on add
   };
 
   const removeFromCart = (productId: number) => {

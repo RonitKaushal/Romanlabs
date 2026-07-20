@@ -1,0 +1,71 @@
+.cable {
+  position: fixed;
+  z-index: 1100;
+  top: -20px;
+  left: clamp(7px, 2vw, 30px);
+  width: clamp(84px, 8vw, 126px);
+  height: clamp(300px, 38vh, 430px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform-origin: 50% 0;
+  animation: cableWind 5.4s ease-in-out infinite alternate;
+}
+
+.images {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: transform 180ms ease;
+}
+
+.image {
+  object-fit: contain;
+  object-position: center top;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 650ms ease;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.cable:hover {
+  animation-duration: 2.8s;
+}
+
+.cable:active {
+  animation-play-state: paused;
+}
+
+.cable:active .images {
+  transform: translateY(12px) rotate(2deg);
+}
+
+@keyframes cableWind {
+  0% { transform: rotate(4.5deg); }
+  38% { transform: rotate(-2.2deg); }
+  67% { transform: rotate(1.4deg); }
+  100% { transform: rotate(-5deg); }
+}
+
+@media (max-width: 600px) {
+  .cable {
+    top: -18px;
+    left: -2px;
+    width: 76px;
+    height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cable {
+    animation: none;
+  }
+
+  .images,
+  .image {
+    transition: none;
+  }
+}
