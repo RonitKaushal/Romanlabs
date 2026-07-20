@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { BellRing, CreditCard, Download, LockKeyhole, Mail, Package, Shield, Sparkles, UserRound } from "lucide-react";
@@ -15,7 +15,7 @@ const RECENT_ORDERS = [
   { id: "ORD-1004", item: "Elden Ring", format: "Physical case", date: "2026-07-12", total: "$24.00", status: "Preparing" },
 ];
 
-export default function UserDashboard() {
+function UserDashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [name, setName] = useState("John Doe");
@@ -308,5 +308,13 @@ export default function UserDashboard() {
         </AnimatePresence>
       </main>
     </div>
+  );
+}
+
+export default function UserDashboard() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[var(--black)]" aria-busy="true" />}>
+      <UserDashboardContent />
+    </Suspense>
   );
 }

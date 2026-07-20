@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import AdminSidebar from "@/components/admin/AdminSidebar";
@@ -20,7 +20,7 @@ import {
 } from "@/components/admin/dashboard-data";
 import styles from "../../portal.module.css";
 
-export default function AdminDashboard() {
+function AdminDashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const tabParam = searchParams.get("tab");
@@ -328,5 +328,13 @@ export default function AdminDashboard() {
         </AnimatePresence>
       </main>
     </div>
+  );
+}
+
+export default function AdminDashboard() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[var(--black)]" aria-busy="true" />}>
+      <AdminDashboardContent />
+    </Suspense>
   );
 }
